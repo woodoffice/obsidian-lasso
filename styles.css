@@ -1,0 +1,471 @@
+.chrono {
+  --chrono-ink: var(--text-normal);
+  --chrono-secondary: var(--text-muted);
+  --chrono-rule: var(--background-modifier-border);
+  --chrono-surface: var(--background-primary);
+  --chrono-panel: var(--background-secondary);
+  --chrono-data: #547887;
+  --chrono-era: #997337;
+  --chrono-cursor: #a75a3b;
+  min-width: 0;
+  color: var(--chrono-ink);
+  background: var(--chrono-surface);
+  font-family: var(--font-interface);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.theme-dark .chrono {
+  --chrono-data: #88a6b5;
+  --chrono-era: #c1a477;
+  --chrono-cursor: #d78c65;
+}
+
+.chrono [hidden] { display: none; }
+
+.chrono-header,
+.chrono-toolbar,
+.chrono-actions,
+.chrono-jump,
+.chrono-cursor,
+.chrono-presets,
+.chrono-range-form,
+.chrono-year-heading {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.chrono-header {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 9px 16px;
+  padding: 10px 12px 8px;
+}
+
+.chrono-heading {
+  display: grid;
+  gap: 2px;
+  min-width: 60px;
+}
+
+.chrono-name {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.chrono-count,
+.chrono-secondary,
+.chrono-date,
+.chrono-tick {
+  color: var(--chrono-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.chrono-count { font-size: 11px; }
+
+.chrono-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--chrono-rule);
+  border-radius: 6px;
+  background: var(--chrono-panel);
+}
+
+.chrono :is(button, input:not([type="range"])) {
+  font: inherit;
+  color: var(--chrono-ink);
+  border: 1px solid var(--chrono-rule);
+  border-radius: 4px;
+  background: var(--chrono-surface);
+  box-shadow: none;
+  min-height: 27px;
+  padding: 2px 7px;
+}
+
+.chrono button { cursor: pointer; }
+
+.chrono button:hover:enabled { background: var(--background-modifier-hover); }
+
+.chrono button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.chrono .chrono-modes button {
+  border-color: transparent;
+  background: transparent;
+  font-size: 12px;
+}
+
+.chrono .chrono-modes button[aria-pressed="true"] {
+  border-color: var(--chrono-rule);
+  background: var(--chrono-surface);
+  font-weight: 600;
+}
+
+.chrono-toolbar {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 0 12px 9px;
+}
+
+.chrono-actions { flex-wrap: wrap; }
+
+.chrono-jump,
+.chrono-range-form,
+.chrono-cursor { margin: 0; }
+
+.chrono-jump input { width: 100px; }
+
+.chrono-range { position: relative; }
+
+.chrono-range summary {
+  cursor: pointer;
+  padding: 3px 4px 3px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.chrono-range-menu {
+  z-index: 4;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: min(305px, 85vw);
+  display: grid;
+  gap: 7px;
+  padding: 8px;
+  background: var(--chrono-surface);
+  border: 1px solid var(--chrono-rule);
+  border-radius: 6px;
+}
+
+.chrono-range-form input { width: 86px; }
+
+.chrono :is(a, button, input, summary, .chrono-viewport):focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: -2px;
+}
+
+.chrono-viewport {
+  position: relative;
+  max-height: clamp(245px, 54vh, 570px);
+  overflow: hidden auto;
+  border-block: 1px solid var(--chrono-rule);
+  overscroll-behavior-x: contain;
+  cursor: grab;
+}
+
+.chrono-viewport.is-panning, .chrono-viewport.is-panning * {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.chrono-axis {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  height: 33px;
+  overflow: hidden;
+  background: var(--chrono-surface);
+  border-bottom: 1px solid var(--chrono-rule);
+}
+
+.chrono-tick {
+  position: absolute;
+  transform: translateX(-50%);
+  font-size: 11px;
+  white-space: nowrap;
+  line-height: 1.1;
+}
+
+.chrono-plot { position: relative; overflow: hidden; }
+
+.chrono-backdrop, .chrono-marks, .chrono-overview {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.chrono-grid-line, .chrono-stem, .chrono-baseline, .chrono-year-line,
+.chrono-context-band, .chrono-context-line, .chrono-uncertainty,
+.chrono-group-heading, .chrono-dot-extra { position: absolute; }
+
+.chrono-grid-line {
+  background: var(--chrono-rule);
+  opacity: 0.53;
+}
+
+.chrono-baseline {
+  height: 1px;
+  background: var(--chrono-secondary);
+  opacity: 0.58;
+}
+
+.chrono-stem, .chrono-group-heading {
+  background: var(--chrono-rule);
+}
+
+.chrono-group-heading {
+  background: var(--chrono-surface);
+  border-bottom: 1px solid var(--chrono-rule);
+  color: var(--chrono-secondary);
+  font-size: 11px;
+  padding-bottom: 3px;
+  font-weight: 600;
+}
+
+.chrono-context-band {
+  background: var(--chrono-era);
+  opacity: 0.16;
+}
+
+.chrono-context-line {
+  border-left: 1px dashed var(--chrono-era);
+  opacity: 0.65;
+}
+
+.chrono-year-line {
+  inset: 0 auto 0 0;
+  width: 2px;
+  z-index: 1;
+  pointer-events: none;
+  background: var(--chrono-cursor);
+}
+
+.chrono-uncertainty {
+  background: var(--chrono-data);
+  opacity: 0.22;
+  border-radius: 2px;
+}
+
+.chrono-mark {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  cursor: pointer;
+  color: var(--chrono-ink);
+  text-decoration: none;
+  pointer-events: auto;
+  --chrono-item: var(--chrono-data);
+}
+
+.chrono-mark:is(:focus-visible, :hover, .is-active) .chrono-title,
+.chrono-record-link:is(:focus-visible, :hover) {
+  color: var(--text-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.chrono-label { display: grid; min-width: 0; }
+
+.chrono-title, .chrono-date {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chrono-title {
+  font-weight: 550;
+  line-height: 17px;
+}
+
+.chrono-date { font-size: 11px; line-height: 14px; }
+
+.chrono-caption {
+  text-align: center;
+  display: block;
+}
+
+.chrono-context {
+  display: block;
+  color: var(--chrono-era);
+  z-index: 2;
+  font-size: 11px;
+  text-align: center;
+}
+
+.chrono-context .chrono-label { display: block; }
+
+.chrono-context .chrono-date { display: none; }
+
+.chrono-duration {
+  align-items: center;
+  gap: 6px;
+  background: var(--chrono-surface);
+  overflow: hidden;
+}
+
+.chrono-thumbnail {
+  display: block;
+  flex: 0 0 auto;
+  object-fit: cover;
+  border-radius: 3px;
+}
+
+.chrono-point {
+  transform: translateY(-50%);
+  height: 14px;
+  min-width: 1px;
+}
+
+.chrono-point::after, .chrono-dot-extra {
+  content: '';
+  position: absolute;
+  background: var(--chrono-item, var(--chrono-data));
+}
+
+.chrono-point::after {
+  inset: 50% auto auto 0;
+  width: 8px;
+  height: 8px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+
+.chrono-point:is(.is-point, .is-incomplete) {
+  min-width: 13px;
+  transform: translate(-6px, -50%);
+}
+
+.chrono-point:is(.is-point, .is-incomplete)::after { left: 6px; }
+
+.chrono-point.is-incomplete::after {
+  background: var(--chrono-surface);
+  border: 1.5px solid var(--chrono-item);
+  border-radius: 1px;
+  rotate: 45deg;
+  transform-origin: 0 0;
+}
+
+.chrono-point.is-range::after {
+  inset: 50% 0 auto;
+  transform: translateY(-50%);
+  width: auto;
+  min-width: 2px;
+  height: 5px;
+  border-radius: 3px;
+}
+
+.chrono[data-mode="durations"] .chrono-point.is-range::after {
+  height: 12px;
+  opacity: 0.82;
+}
+
+.chrono[data-mode="durations"] .chrono-point.is-active::after { opacity: 1; }
+
+.chrono-point.is-qualified::after {
+  background: var(--chrono-surface);
+  border: 1px dashed var(--chrono-item);
+}
+
+.chrono-point.is-ongoing::before {
+  content: '';
+  position: absolute;
+  right: -3px;
+  top: 50%;
+  z-index: 1;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1px solid var(--chrono-item);
+  background: var(--chrono-surface);
+  transform: translateY(-50%);
+}
+
+.chrono-dot-extra {
+  width: 4px;
+  height: 4px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+
+.chrono .chrono-bin {
+  pointer-events: auto;
+  position: absolute;
+  bottom: 32px;
+  border: 0;
+  border-radius: 3px 3px 0 0;
+  padding: 0;
+  min-width: 1px;
+  min-height: 0;
+  background: var(--chrono-data);
+  opacity: 0.82;
+}
+
+.chrono .chrono-bin:is(:hover, :focus-visible) {
+  opacity: 1;
+  background: var(--chrono-data);
+}
+
+.chrono-density-caption {
+  position: absolute;
+  left: 12px;
+  bottom: 4px;
+  margin: 0;
+  color: var(--chrono-secondary);
+  font-size: 11px;
+}
+
+.chrono-year {
+  margin: 10px 12px 9px;
+}
+
+.chrono-year-heading {
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.chrono-year-heading strong {
+  color: var(--chrono-cursor);
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.chrono-cursor { margin: 0 0 5px; }
+
+.chrono-cursor input[type="range"] {
+  flex: 1;
+  min-width: 60px;
+  accent-color: var(--chrono-cursor);
+}
+
+.chrono-cursor input:not([type="range"]) { width: 78px; }
+
+.chrono-disclosure {
+  margin: 8px 12px;
+  color: var(--chrono-secondary);
+  font-size: 12px;
+}
+
+.chrono-disclosure summary { cursor: pointer; }
+
+.chrono-record-list {
+  margin: 4px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chrono-record-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 4px 0;
+  gap: 12px;
+  border-top: 1px solid var(--chrono-rule);
+}
+
+.chrono-record-list .chrono-secondary { text-align: right; }
+
+.chrono-record-link { color: var(--chrono-ink); }
+
+.chrono-empty {
+  padding: 12px;
+  margin: 0;
+  color: var(--chrono-secondary);
+  border-block: 1px solid var(--chrono-rule);
+}

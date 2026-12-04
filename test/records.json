@@ -1,0 +1,19 @@
+[
+  { "name": "First known observation", "properties": { "published": -300, "kind": "point" } },
+  { "name": "End of the BCE sequence", "properties": { "published": -1, "kind": "point" } },
+  { "name": "Across the era boundary", "properties": { "from": -4, "to": 2 } },
+  { "name": "Opening of the CE sequence", "properties": { "published": 1, "kind": "point" } },
+  { "name": "Early printing workshop", "properties": { "published": 1450, "caption": "c. 1450", "kind": "point" } },
+  { "name": "The original specimen", "properties": { "published": 1919, "kind": "point" } },
+  { "name": "The annual exhibition", "properties": { "published": "1923-08-15", "kind": "point" } },
+  { "name": "The exhibition opens", "properties": { "published": "1923-08-15T15:00:00+02:00", "kind": "point" } },
+  { "name": "First generation", "properties": { "from": 1868, "to": 1951 } },
+  { "name": "Second generation", "properties": { "from": 1902, "to": 1974 } },
+  { "name": "School of design", "properties": { "from": 1919, "to": 1933 } },
+  { "name": "A printer known from one source", "properties": { "from": 1908 } },
+  { "name": "A workshop with an uncertain opening", "properties": { "to": 1969 } },
+  { "name": "An active archive", "properties": { "from": 1956, "stillActive": true } },
+  { "name": "Date known only in prose", "properties": { "caption": "Mid-twentieth century" } },
+  { "name": "Unresolved dates", "properties": { "from": 1935, "to": 1925 } },
+  { "name": "Unknown year", "properties": { "published": 0, "kind": "point" } }
+]

@@ -1,0 +1,12 @@
+filters:
+  and:
+    - file.inFolder("Elwood/Evidence")
+    - file.ext == "md"
+views:
+  - type: chrono-timeline
+    name: The red folder
+    pointProperty: note.recorded
+    labelProperty: note.caption
+    sort:
+      - property: note.recorded
+        direction: ASC

@@ -1,0 +1,25 @@
+filters:
+  and:
+    - file.inFolder("Elwood/Chronology")
+    - file.ext == "md"
+views:
+  - type: chrono-timeline
+    name: The red folder chronology
+    mode: timeline
+    pointProperty: note.year
+    startProperty: note.start
+    endProperty: note.end
+    categoryProperty: note.category
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: chrono-timeline
+    name: Things that overlapped
+    mode: durations
+    startProperty: note.start
+    endProperty: note.end
+    initialYear: "1956"
+    categoryProperty: note.category
+    sort:
+      - property: note.start
+        direction: ASC

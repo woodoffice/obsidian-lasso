@@ -1,0 +1,74 @@
+filters:
+  and:
+    - file.ext == "md"
+    - note["room index"] != true
+views:
+  - type: chrono-timeline
+    name: History and movements
+    filters:
+      and:
+        - file.inFolder("10 History") || file.inFolder("15 Movements")
+    pointProperty: note.year
+    startProperty: note.start
+    endProperty: note.end
+    labelProperty: note.date label
+    sort:
+      - property: note.start
+        direction: ASC
+  - type: chrono-timeline
+    name: People
+    mode: durations
+    filters:
+      and:
+        - file.inFolder("20 People")
+    startProperty: note.born
+    endProperty: note.died
+    birthProperty: note.born
+    labelProperty: note.date label
+    sort:
+      - property: note.born
+        direction: ASC
+  - type: chrono-timeline
+    name: Typefaces
+    mode: timeline
+    filters:
+      and:
+        - file.inFolder("40 Works/Typefaces")
+        - note.type == "typeface"
+    pointProperty: note.year
+    startProperty: note.start
+    endProperty: note.end
+    labelProperty: note.date label
+    sort:
+      - property: note.year
+        direction: ASC
+  - type: chrono-timeline
+    name: Typeface catalogue
+    mode: overview
+    filters:
+      and:
+        - file.inFolder("40 Works/Typefaces")
+        - note.type == "typeface"
+    pointProperty: note.year
+    startProperty: note.start
+    endProperty: note.end
+    labelProperty: note.date label
+  - type: chrono-timeline
+    name: Events in this period
+    filters:
+      and:
+        - file.inFolder("10 History")
+        - note.type == "event"
+        - this.start.isType("number") && this.end.isType("number")
+        - formula.eventStart.isType("number") && formula.eventEnd.isType("number")
+        - formula.eventStart <= this.end && formula.eventEnd >= this.start
+    pointProperty: note.year
+    startProperty: note.start
+    endProperty: note.end
+    labelProperty: note.date label
+    sort:
+      - property: formula.eventStart
+        direction: ASC
+formulas:
+  eventStart: if(start.isType("number"), start, year)
+  eventEnd: if(end.isType("number"), end, if(start.isType("number"), null, year))

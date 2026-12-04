@@ -1,0 +1,25 @@
+filters:
+  and:
+    - file.inFolder("Records")
+    - file.ext == "md"
+formulas:
+  event: if(note.published, note.published, null)
+views:
+  - type: chrono-timeline
+    name: Mixed dates
+    pointProperty: formula.event
+    titleProperty: file.name
+    startProperty: note.from
+    endProperty: note.to
+    labelProperty: note.caption
+    ongoingProperty: note.stillActive
+    sort:
+      - property: note.from
+        direction: ASC
+  - type: chrono-timeline
+    name: Points
+    filters:
+      and:
+        - note.kind == "point"
+    pointProperty: note.published
+    labelProperty: note.caption

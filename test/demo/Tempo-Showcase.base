@@ -1,0 +1,38 @@
+formulas:
+  first: if(note.context == true, note.start, note.born)
+  last: if(note.context == true, note.end, note.died)
+views:
+  - type: chrono-timeline
+    name: History of type
+    mode: timeline
+    filters:
+      and:
+        - file.inFolder("Demo/Typefaces")
+    pointProperty: note.year
+    labelProperty: note.caption
+    sort:
+      - property: note.year
+        direction: ASC
+  - type: chrono-timeline
+    name: A generation of designers
+    mode: durations
+    initialYear: "1950"
+    filters:
+      and:
+        - file.inFolder("Demo/People")
+    startProperty: formula.first
+    endProperty: formula.last
+    birthProperty: note.born
+    contextProperty: note.context
+    durationOrder: base
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: chrono-timeline
+    name: Typeface catalogue
+    mode: overview
+    filters:
+      and:
+        - file.inFolder("Demo/Typefaces")
+    pointProperty: note.year
+    labelProperty: note.caption
