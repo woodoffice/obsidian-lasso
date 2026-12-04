@@ -11,7 +11,7 @@ The plugin ID and saved Bases view type remain `chrono-timeline`. Existing previ
 | Check | Result |
 | --- | --- |
 | Production TypeScript build and Obsidian ESLint | Pass. Warnings fail lint. |
-| Date and layout tests | 13 passed. |
+| Date and layout tests | 14 passed. |
 | Bundled DOM smoke | Passed at wide and narrow widths, including all modes, 1950, note links, drill-down, group deduplication, cursor changes and teardown. |
 | Clean npm install and production rebuild | Identical `main.js`. |
 | Release assets | Version, ID, syntax, safe HTML handling, local runtime imports, CSS and licence checks passed. |
@@ -22,6 +22,14 @@ The GitHub workflow follows Pano’s release workflow. The tag must match the ma
 
 ## Directory review
 
-Use the repository’s release commit with the `1.0.0` tag. Submit the repository from the WOOD OFFICE Obsidian Community dashboard. Set the pricing to Free and the description to the manifest wording. Use genuine Obsidian captures for product screenshots. The supplied cover appears in the README.
+Use the repository’s release commit with the `1.0.0` tag. Submit the repository from the WOOD OFFICE Obsidian Community dashboard. Set the pricing to Free and use the manifest wording for the short description. Use genuine Obsidian captures for product screenshots. The supplied cover appears in the README.
+
+**Short description**
+
+See your notes through time. Plot events, compare lifespans, and explore dated collections in Obsidian Bases.
+
+**Listing overview**
+
+Everything in its time. Tempo turns the dates in your Bases notes into a timeline. Move the year cursor to see who was alive or which events overlapped. Open a source note to read the record, or select a period in Overview to see the notes it contains.
 
 Run **Review branch** when available and inspect the manifest, release assets, source and build results. Resolve every actionable warning or error against the same candidate. Confirm that the released tag is the version on the scorecard and that its assets match the verified build. The target is **Health: Excellent** and **Review: Passed**. An unavailable hosted scan must be recorded as such. [Submission guide](https://docs.obsidian.md/Plugins/Releasing/Submit%20your%20plugin) · [Managing reviews](https://docs.obsidian.md/community-directory/manage-entry)

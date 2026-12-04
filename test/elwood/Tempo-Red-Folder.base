@@ -6,6 +6,8 @@ views:
   - type: chrono-timeline
     name: The red folder chronology
     mode: timeline
+    openingStart: "1938"
+    openingEnd: "1966"
     pointProperty: note.year
     startProperty: note.start
     endProperty: note.end

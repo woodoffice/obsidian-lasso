@@ -143,6 +143,7 @@
 }
 
 .chrono-range-form input { width: 86px; }
+.chrono-presets { flex-wrap: wrap; }
 
 .chrono :is(a, button, input, summary, .chrono-viewport):focus-visible {
   outline: 2px solid var(--interactive-accent);

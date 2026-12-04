@@ -5,6 +5,8 @@ views:
   - type: chrono-timeline
     name: History of type
     mode: timeline
+    openingStart: "1400"
+    openingEnd: "2000"
     filters:
       and:
         - file.inFolder("Demo/Typefaces")

@@ -2,57 +2,47 @@
 
 Everything in its time.
 
-Tempo is a timeline view for Obsidian Bases. Explore the dates and durations in your notes to see when events happened and what overlapped.
+Tempo brings the dates in your notes onto a timeline. See who lived at the same time, where events overlapped, and which years your collection covers.
 
-![Cover illustration for Tempo. Elwood arranges the records from the red folder on a timeline.](images/tempo-cover.png)
+By WOOD OFFICE.
 
-One Base view gives you three ways to look at time.
+![Elwood arranges the records from the red folder on a timeline. Cover illustration for Tempo.](images/tempo-cover.png)
 
-- **Timeline** plots events and durations on a proportional time axis. Open a point or label to read its source note.
-- **Lifespans & durations** puts spans on shared dates. Move the year cursor to see which spans overlap the selected year and, when a birth property is mapped, approximate ages.
-- **Overview** shows how dated records are distributed in your collection. Select a bin to inspect that period on the timeline.
+## Use
 
-## Set up a view
+1. Enable the Bases core plugin and **Tempo for Bases**. Open a Base and choose **Tempo** as the view layout.
+2. In the view settings, map a point date or the start and end properties you already use.
+3. Choose **Timeline**, **Lifespans & durations**, or **Overview**. Use the Base’s usual filters, grouping, and formulas.
+4. Click a date or label to open its note. With Obsidian’s **Page preview** enabled, hold **⌘** on Mac or **Ctrl** on Windows and Linux while hovering over a record to peek at the note.
 
-1. Enable the Bases core plugin and **Tempo for Bases** on desktop.
-2. Open or create a Base, then change the view layout to **Tempo**.
-3. In the view settings, choose the initial mode and map a point date or the start and end properties. Use a display date label for qualifiers. Choose **Birth date for ages** when comparing people.
-4. Use the Base's filters, grouping, and formulas as usual. To embed the view, use `![[Your Base.base#Your view name]]`.
+Drag or use a horizontal trackpad gesture to pan. Pinch or use **+** and **−** to zoom. **Fit** shows all dated records. **Go** centres on a date.
 
-Use the view's mode buttons to switch for the current session. Drag the background or use a horizontal trackpad gesture to pan. Pinch or use plus and minus to zoom. **Fit** restores the plotted collection and **Go** centres on a year or date. The time range menu accepts two custom endpoints. With the plot focused, use Left and Right to pan, plus and minus to zoom, and Home to fit. Note links support Obsidian's normal modifier for opening in another tab or pane.
+Set **Opening range start** and **Opening range end** in the view settings to open on the same period each time. The time range menu lets you return to it after exploring. Embed a saved view in a note with `![[Your Base.base#Your view name]]`.
 
-## Dates and context
+## Three ways to look at time
 
-| Property | Use |
-| --- | --- |
-| Point date | A signed historical year, ISO date, or ISO datetime |
-| Start date and end date | A span or a single known endpoint |
-| Display date label | Source wording, a qualifier, or a label for an undated note |
-| Birth date for ages | The person's birth date or year |
-| Historical context | A checkbox or Boolean formula for a period or event returned by the same Base |
-| Ongoing status | An explicit Boolean value for an ongoing record with a known start |
-| Earliest and latest supported dates | Optional explicit bounds for uncertainty |
+- **Timeline** plots events and durations on a proportional axis.
+- **Lifespans & durations** lets you move through years and see what overlapped. Map a birth date or year to show approximate ages. A checkbox or Boolean formula can mark periods and events as historical context.
+- **Overview** shows when the dated records in your Base are concentrated. Select a bin to open that period on the timeline.
 
-Negative numeric years are BCE and numeric year zero is invalid. Authored qualifiers stay visible. A closed span uses both known endpoints. An incomplete span shows its documented endpoint. Ongoing spans require an explicit status. Date issues are listed below the chart.
+Dates can be years, ISO dates, or ISO datetimes. Use negative numeric years for BCE. Map a display date label to keep qualifiers such as *c. 1450* visible. Records with unusable dates appear under **Date issues**. A span with one known endpoint shows that endpoint. Mark a record explicitly as ongoing to extend its span to the present.
 
-Context is drawn as a subdued period band or event line. Context records come from the same Base query and are excluded from primary counts. Lifespans can use Base order, date order, or duration order. Tempo accepts an optional category, hex colour, description, and local image property for lifespan rows.
+## Examples
 
-The Overview counts each dated note once, using its point date or first known endpoint. This measures the coverage of the Base. A year cursor only counts records with defined spans intersecting the year. Ages are approximate and reflect the birth-year difference.
+In **Tempo Review**, open **The red folder chronology**. Elwood compares the dates of the letters with the clerk’s years at the station. Open **Three ways to look at time** for the type history, lifespan, and density examples. [Example Base for Atlas](examples/Atlas.base).
 
-## Try it locally
+## Installation and development
 
-For manual installation, place `main.js`, `manifest.json`, and `styles.css` in the vault's `.obsidian/plugins/chrono-timeline/` folder and enable **Tempo for Bases**. An upgrade from the Chrono preview uses the same folder and opens the existing Bases views.
+For manual installation, place `main.js`, `manifest.json`, and `styles.css` in `.obsidian/plugins/chrono-timeline/` and enable **Tempo for Bases**. This is the same install folder used by the Chrono preview.
 
-```sh
-npm ci
-npm run verify
-npm run fixture
-```
+To build and open a disposable review vault from source, run `npm ci`, `npm run verify`, then `npm run fixture`. [Verification and compatibility](docs/ARCHITECTURE.md).
 
-Open the reported **Tempo Review** vault. **Three ways to look at time** demonstrates all three modes. **The red folder chronology** is the fictional collection from the cover. Compare the clerk’s years with the dates of the letters, then open a record to see the evidence. **Embedded timelines** has two instances for checking independent navigation. An [Atlas Base example](examples/Atlas.base) shows the existing year and lifespan mappings.
+## Support
 
-## Compatibility and privacy
+When reporting a problem, include your Obsidian version, the view mode and an example date. [GitHub issue tracker](https://github.com/woodoffice/obsidian-tempo-for-bases/issues).
 
-Desktop only. The manifest declares Obsidian 1.10.3 as the public API floor. See the [verification record](docs/ARCHITECTURE.md) for the version exercised. Tempo uses local vault attachments, makes no network requests and sends no telemetry. Normal browsing leaves your Markdown and Base files untouched.
+## Privacy and licence
 
-Plugin source is available under the [MIT licence](LICENSE). The Elwood illustrations are WOOD OFFICE artwork.
+Tempo requires Obsidian 1.10.3 or later on desktop. It sends no telemetry, makes no network requests and leaves your Markdown and Base files untouched as you browse. Optional thumbnails use local vault attachments.
+
+The plugin is [MIT-licensed](LICENSE). The Elwood illustrations are WOOD OFFICE artwork.

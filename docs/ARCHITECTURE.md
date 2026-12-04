@@ -1,8 +1,8 @@
 # Architecture and verification
 
-Tempo registers a native layout through `Plugin.registerBasesView`. Obsidian supplies evaluated and filtered records, including groups and formulas, through `BasesView.onDataUpdated`. Native view options persist in the Base. The mode buttons, fit, zoom, drill-down, context visibility, and year cursor use per-instance state. This keeps exploration local to the view, including a view embedded in Markdown. [Obsidian Bases guide](https://docs.obsidian.md/plugins/guides/bases-view)
+Tempo registers a native layout through `Plugin.registerBasesView`. Obsidian supplies evaluated and filtered records, including groups and formulas, through `BasesView.onDataUpdated`. Native view options, including the opening range, persist in the Base. The mode buttons, fit, zoom, drill-down, context visibility, and year cursor use per-instance state. This keeps exploration local to the view, including a view embedded in Markdown. [Obsidian Bases guide](https://docs.obsidian.md/plugins/guides/bases-view)
 
-`src/main.ts` adapts Bases values, resolves local attachments when a row is mounted, and opens source notes through the workspace. `src/dates.ts` parses historical years and ISO dates. `src/layout.ts` computes the time scale and grid. `src/exploration.ts` handles label placement, density bins and lifespan comparisons. `src/timeline.ts` reconciles visible controls and record links, plus per-instance interactions.
+`src/main.ts` adapts Bases values, resolves local attachments when a row is mounted, and opens source notes through the workspace. The registered Page preview source delegates note previews to Obsidian. `src/dates.ts` parses historical years and ISO dates. `src/layout.ts` computes the time scale and grid. `src/exploration.ts` handles label placement, density bins and lifespan comparisons. `src/timeline.ts` reconciles visible controls and record links, plus per-instance interactions.
 
 ## Temporal model
 
@@ -15,7 +15,7 @@ Tempo registers a native layout through `Plugin.registerBasesView`. Obsidian sup
 
 ## Verification
 
-Run `npm run verify` for the production build, recommended Obsidian lint, date and layout tests, the bundled DOM smoke test and release-file checks. The simulated Bases smoke test covers all three modes, both wide and narrow hosts, drill-down, persisted-config isolation, notes and modifier clicks, live data refresh, context visibility, local thumbnails, and unload. Its 5,000-record point fixture mounts 12 interactive marks and retains the other records in the expandable list.
+Run `npm run verify` for the production build, recommended Obsidian lint, date and layout tests, the bundled DOM smoke test and release-file checks. The simulated Bases smoke test covers all three modes, both wide and narrow hosts, drill-down, opening ranges, persisted-config isolation, note preview dispatch, notes and modifier clicks, live data refresh, context visibility, local thumbnails, and unload. Its 5,000-record point fixture mounts 12 interactive marks and retains the other records in the expandable list.
 
 The disposable review vault is the native acceptance fixture. Test **History of type**, **A generation of designers** at 1950, **Typeface catalogue** and **The red folder** in standalone Bases, Live Preview and Reading view. The optional Atlas example uses existing note properties.
 

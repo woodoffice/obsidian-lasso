@@ -88,9 +88,9 @@ export function histogram(range: Range, width: number, marks: Iterable<Mark>): B
 const DAY_FORMAT = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 const TIME_FORMAT = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'UTC' });
 
-export function intervalLabel(range: Range): string {
+export function intervalLabel(range: Range, includeEnd = false): string {
   const first = dateAt(range.start);
-  const last = dateAt(Math.max(range.start, range.end - 0.0000001));
+  const last = dateAt(Math.max(range.start, includeEnd ? range.end : range.end - 0.0000001));
   const firstYear = yearLabel(first.getUTCFullYear());
   const lastYear = yearLabel(last.getUTCFullYear());
   if (firstYear !== lastYear) return `${firstYear}–${lastYear}`;

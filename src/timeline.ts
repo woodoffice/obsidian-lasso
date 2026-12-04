@@ -1,6 +1,6 @@
 import { dateAt, markBounds, parseDate, yearLabel, yearStart, type ChronoDate, type Dating, type Mark } from './dates.ts';
 import { approximateAge, histogram, intervalLabel, knownDuring, MODES, orderDurations, placeLabels, type DurationOrder, type Mode } from './exploration.ts';
-import { AXIS_GUTTER, fitRange, makeTicks, moveRange, timeScale, zoomRange, type Range } from './layout.ts';
+import { AXIS_GUTTER, fitRange, makeTicks, moveRange, parseDateRange, timeScale, zoomRange, type Range } from './layout.ts';
 
 export interface RecordItem {
   path: string;
@@ -29,6 +29,8 @@ export interface ViewSettings {
   dateMapped: boolean;
   durationOrder: DurationOrder;
   initialYear?: ChronoDate;
+  openingRange?: Range;
+  invalidOpeningRange?: boolean;
 }
 
 interface PlotItem extends RecordItem {
@@ -78,6 +80,8 @@ export class Timeline {
   private empty: HTMLElement;
   private contextToggle: HTMLButtonElement;
   private rangeSummary: HTMLElement;
+  private openingRangeButton: HTMLButtonElement;
+  private openingRangeError: HTMLElement;
   private modes = new Map<Mode, HTMLButtonElement>();
   private details: HTMLElement;
   private yearHeading: HTMLElement;
@@ -131,6 +135,7 @@ export class Timeline {
   constructor(
     parent: HTMLElement,
     private openNote: (path: string, event: MouseEvent) => void,
+    private previewNote: (path: string, link: HTMLAnchorElement, event: MouseEvent) => void,
   ) {
     this.window = parent.ownerDocument.defaultView!;
     this.events = new this.window.AbortController();
@@ -154,6 +159,14 @@ export class Timeline {
     this.rangeSummary = this.element(rangeMenu, 'summary', '', 'Time range');
     const rangeActions = this.element(rangeMenu, 'div', 'chrono-range-menu');
     const presets = this.element(rangeActions, 'div', 'chrono-presets');
+    this.openingRangeButton = this.button(presets, 'Opening range', 'Return to opening range', () => {
+      if (!this.settings.openingRange) return;
+      this.setRange(this.settings.openingRange);
+      rangeMenu.open = false;
+      this.rangeSummary.focus();
+    });
+    this.openingRangeError = this.element(rangeActions, 'div', 'chrono-secondary',
+      'Check the opening dates in the view settings. The end must follow the start.');
     this.button(presets, '19th century', '19th century', () => {
       this.setRange({ start: yearStart(1800), end: yearStart(1900) });
       rangeMenu.open = false;
@@ -169,14 +182,13 @@ export class Timeline {
     this.element(dates, 'button', '', 'Apply').type = 'submit';
     this.listen(dates, 'submit', event => {
       event.preventDefault();
-      const start = parseDate(from.value);
-      const end = parseDate(to.value);
-      if (!start || !end || start.day >= end.day) {
+      const range = parseDateRange(from.value, to.value);
+      if (!range) {
         to.setCustomValidity('Enter two valid dates, with the end after the start.');
         to.reportValidity();
         return;
       }
-      this.setRange({ start: start.day, end: end.day });
+      this.setRange(range);
       rangeMenu.open = false;
       this.rangeSummary.focus();
     });
@@ -298,6 +310,14 @@ export class Timeline {
     this.listen(this.root, 'auxclick', event => {
       if ((event as MouseEvent).button === 1) this.handleLink(event);
     });
+    this.listen(this.root, 'mouseover', event => {
+      const mouse = event as MouseEvent;
+      const link = (mouse.target as Element).closest<HTMLAnchorElement>('a[data-chrono-path]');
+      const path = link?.dataset.chronoPath;
+      if (!link || !path) return;
+      if (mouse.relatedTarget instanceof this.window.Node && link.contains(mouse.relatedTarget)) return;
+      this.previewNote(path, link, mouse);
+    });
     this.listen(this.viewport, 'scroll', () => this.schedule());
     this.listen(this.viewport, 'keydown', event => this.keydown(event as KeyboardEvent));
     this.viewport.addEventListener('wheel', event => this.wheel(event), { passive: false, signal: this.events.signal });
@@ -318,6 +338,10 @@ export class Timeline {
     this.configuredMode = settings.mode;
     if (settings.initialYear?.day !== this.settings.initialYear?.day) {
       this.year = settings.initialYear && dateAt(settings.initialYear.day).getUTCFullYear();
+    }
+    if (settings.openingRange?.start !== this.settings.openingRange?.start
+        || settings.openingRange?.end !== this.settings.openingRange?.end) {
+      this.range = settings.openingRange;
     }
     this.settings = { ...settings, mode };
     this.viewName.textContent = settings.name;
@@ -486,6 +510,8 @@ export class Timeline {
     }
     this.bounds = count ? { start, end } : undefined;
     if (!this.range && this.bounds) this.range = fitRange(this.bounds);
+    this.openingRangeButton.hidden = !this.settings.openingRange;
+    this.openingRangeError.hidden = !this.settings.invalidOpeningRange;
     this.count.textContent = `${this.number(count)} dated ${count === 1 ? 'record' : 'records'}`;
     this.empty.hidden = count > 0;
     this.empty.textContent = mode === 'durations' && this.items.length
@@ -628,7 +654,7 @@ export class Timeline {
     const mode = this.settings.mode;
     this.width = width;
     this.contextToggle.setAttribute('aria-pressed', String(this.contextVisible));
-    this.rangeSummary.textContent = intervalLabel(range);
+    this.rangeSummary.textContent = intervalLabel(range, true);
     this.left = mode === 'durations' ? Math.min(192, Math.max(108, Math.round(width * 0.34))) : AXIS_GUTTER;
     const right = width - AXIS_GUTTER;
     const { x } = timeScale(range, width, this.left);

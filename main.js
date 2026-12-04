@@ -181,9 +181,9 @@ function histogram(range, width, marks) {
 }
 var DAY_FORMAT = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 var TIME_FORMAT = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "UTC" });
-function intervalLabel(range) {
+function intervalLabel(range, includeEnd = false) {
   const first = dateAt(range.start);
-  const last = dateAt(Math.max(range.start, range.end - 1e-7));
+  const last = dateAt(Math.max(range.start, includeEnd ? range.end : range.end - 1e-7));
   const firstYear = yearLabel(first.getUTCFullYear());
   const lastYear = yearLabel(last.getUTCFullYear());
   if (firstYear !== lastYear) return `${firstYear}\u2013${lastYear}`;
@@ -221,6 +221,11 @@ var MIN_SPAN = 1 / 24;
 var MAX_SPAN = 8e7;
 var MAX_DAY = 8e7;
 var MONTH_LABEL = new Intl.DateTimeFormat("en-GB", { month: "short", timeZone: "UTC" });
+function parseDateRange(first, last) {
+  const start = parseDate(first);
+  const end = parseDate(last);
+  if (start && end && start.day < end.day) return { start: start.day, end: end.day };
+}
 function fitRange(bounds) {
   const centre = (bounds.start + bounds.end) / 2;
   const span = bounds.end - bounds.start;
@@ -294,8 +299,9 @@ function makeTicks(range, width) {
 var PAGE = 30;
 var OVERVIEW_HEIGHT = 184;
 var Timeline = class {
-  constructor(parent, openNote) {
+  constructor(parent, openNote, previewNote) {
     this.openNote = openNote;
+    this.previewNote = previewNote;
     this.window = parent.ownerDocument.defaultView;
     this.events = new this.window.AbortController();
     this.root = this.element(parent, "section", "chrono");
@@ -316,6 +322,18 @@ var Timeline = class {
     this.rangeSummary = this.element(rangeMenu, "summary", "", "Time range");
     const rangeActions = this.element(rangeMenu, "div", "chrono-range-menu");
     const presets = this.element(rangeActions, "div", "chrono-presets");
+    this.openingRangeButton = this.button(presets, "Opening range", "Return to opening range", () => {
+      if (!this.settings.openingRange) return;
+      this.setRange(this.settings.openingRange);
+      rangeMenu.open = false;
+      this.rangeSummary.focus();
+    });
+    this.openingRangeError = this.element(
+      rangeActions,
+      "div",
+      "chrono-secondary",
+      "Check the opening dates in the view settings. The end must follow the start."
+    );
     this.button(presets, "19th century", "19th century", () => {
       this.setRange({ start: yearStart(1800), end: yearStart(1900) });
       rangeMenu.open = false;
@@ -331,14 +349,13 @@ var Timeline = class {
     this.element(dates, "button", "", "Apply").type = "submit";
     this.listen(dates, "submit", (event) => {
       event.preventDefault();
-      const start = parseDate(from.value);
-      const end = parseDate(to.value);
-      if (!start || !end || start.day >= end.day) {
+      const range = parseDateRange(from.value, to.value);
+      if (!range) {
         to.setCustomValidity("Enter two valid dates, with the end after the start.");
         to.reportValidity();
         return;
       }
-      this.setRange({ start: start.day, end: end.day });
+      this.setRange(range);
       rangeMenu.open = false;
       this.rangeSummary.focus();
     });
@@ -452,6 +469,14 @@ var Timeline = class {
     this.listen(this.root, "auxclick", (event) => {
       if (event.button === 1) this.handleLink(event);
     });
+    this.listen(this.root, "mouseover", (event) => {
+      const mouse = event;
+      const link = mouse.target.closest("a[data-chrono-path]");
+      const path = link?.dataset.chronoPath;
+      if (!link || !path) return;
+      if (mouse.relatedTarget instanceof this.window.Node && link.contains(mouse.relatedTarget)) return;
+      this.previewNote(path, link, mouse);
+    });
     this.listen(this.viewport, "scroll", () => this.schedule());
     this.listen(this.viewport, "keydown", (event) => this.keydown(event));
     this.viewport.addEventListener("wheel", (event) => this.wheel(event), { passive: false, signal: this.events.signal });
@@ -477,6 +502,8 @@ var Timeline = class {
   empty;
   contextToggle;
   rangeSummary;
+  openingRangeButton;
+  openingRangeError;
   modes = /* @__PURE__ */ new Map();
   details;
   yearHeading;
@@ -536,6 +563,9 @@ var Timeline = class {
     this.configuredMode = settings.mode;
     if (settings.initialYear?.day !== this.settings.initialYear?.day) {
       this.year = settings.initialYear && dateAt(settings.initialYear.day).getUTCFullYear();
+    }
+    if (settings.openingRange?.start !== this.settings.openingRange?.start || settings.openingRange?.end !== this.settings.openingRange?.end) {
+      this.range = settings.openingRange;
     }
     this.settings = { ...settings, mode };
     this.viewName.textContent = settings.name;
@@ -690,6 +720,8 @@ var Timeline = class {
     }
     this.bounds = count ? { start, end } : void 0;
     if (!this.range && this.bounds) this.range = fitRange(this.bounds);
+    this.openingRangeButton.hidden = !this.settings.openingRange;
+    this.openingRangeError.hidden = !this.settings.invalidOpeningRange;
     this.count.textContent = `${this.number(count)} dated ${count === 1 ? "record" : "records"}`;
     this.empty.hidden = count > 0;
     this.empty.textContent = mode === "durations" && this.items.length ? "Map start or end dates in the view settings to compare durations." : this.settings.dateMapped ? "No plottable dates in this view." : "Choose a point date, start or end in the view settings.";
@@ -828,7 +860,7 @@ var Timeline = class {
     const mode = this.settings.mode;
     this.width = width;
     this.contextToggle.setAttribute("aria-pressed", String(this.contextVisible));
-    this.rangeSummary.textContent = intervalLabel(range);
+    this.rangeSummary.textContent = intervalLabel(range, true);
     this.left = mode === "durations" ? Math.min(192, Math.max(108, Math.round(width * 0.34))) : AXIS_GUTTER;
     const right = width - AXIS_GUTTER;
     const { x } = timeScale(range, width, this.left);
@@ -1098,6 +1130,7 @@ var properties = {
 };
 var TempoPlugin = class extends import_obsidian.Plugin {
   onload() {
+    this.registerHoverLinkSource(TYPE, { display: "Tempo for Bases", defaultMod: true });
     this.registerBasesView(TYPE, {
       name: "Tempo",
       icon: "lucide-chart-no-axes-gantt",
@@ -1126,6 +1159,8 @@ var TempoPlugin = class extends import_obsidian.Plugin {
           options: { off: "Off", small: "Small", large: "Large" }
         },
         { type: "text", key: "initialYear", displayName: "Initial year cursor" },
+        { type: "text", key: "openingStart", displayName: "Opening range start" },
+        { type: "text", key: "openingEnd", displayName: "Opening range end" },
         ...Object.entries(properties).map(([key, displayName]) => ({
           type: "property",
           key,
@@ -1138,12 +1173,22 @@ var TempoPlugin = class extends import_obsidian.Plugin {
 };
 var TempoView = class extends import_obsidian.BasesView {
   type = TYPE;
+  hoverPopover = null;
   timeline;
   constructor(controller, container) {
     super(controller);
     this.timeline = new Timeline(container, (path, event) => {
       const target = import_obsidian.Keymap.isModEvent(event) || (event.button === 1 ? "tab" : false);
       void this.app.workspace.openLinkText(path, "", target);
+    }, (path, targetEl, event) => {
+      this.app.workspace.trigger("hover-link", {
+        event,
+        targetEl,
+        linktext: path,
+        sourcePath: "",
+        source: TYPE,
+        hoverParent: this
+      });
     });
   }
   onDataUpdated() {
@@ -1208,7 +1253,9 @@ var TempoView = class extends import_obsidian.BasesView {
     const order = this.config.get("durationOrder");
     const durationOrder = order === "start" || order === "end" || order === "longest" ? order : "base";
     const thumbnail = this.config.get("thumbnails");
-    const initialYear = this.config.get("initialYear");
+    const openingStart = configuredDate(this.config.get("openingStart"));
+    const openingEnd = configuredDate(this.config.get("openingEnd"));
+    const openingRange = parseDateRange(openingStart, openingEnd);
     this.timeline.update(groups, {
       mode: modeOf(this.config.get("mode")),
       name: this.config.name,
@@ -1217,10 +1264,13 @@ var TempoView = class extends import_obsidian.BasesView {
       dateMapped: Boolean(point || start || end),
       durationOrder,
       thumbnailSize: thumbnail === "small" ? 23 : thumbnail === "large" ? 39 : 0,
-      initialYear: typeof initialYear === "string" || typeof initialYear === "number" ? parseDate(initialYear) : void 0
+      initialYear: parseDate(configuredDate(this.config.get("initialYear"))),
+      openingRange,
+      invalidOpeningRange: (openingStart !== void 0 || openingEnd !== void 0) && !openingRange
     });
   }
   onunload() {
+    this.hoverPopover?.unload();
     this.timeline.destroy();
   }
   localImage(ref, sourcePath) {
@@ -1245,6 +1295,10 @@ function readable(input) {
 }
 function checked(input) {
   return input instanceof import_obsidian.BooleanValue && input.isTruthy();
+}
+function configuredDate(value2) {
+  if (typeof value2 === "number") return value2;
+  if (typeof value2 === "string") return value2.trim() || void 0;
 }
 function hex(value2) {
   return /^#(?:[\da-f]{3}|[\da-f]{6})$/i.test(value2) ? value2 : void 0;

@@ -35,9 +35,12 @@ class DateValue extends Value {}
 class BooleanValue extends Value {}
 class NullValue extends Value {}
 let registration;
+let hoverSource;
 const opened = [];
+const previews = [];
 class Plugin {
   registerBasesView(id, options) { registration = { id, ...options }; }
+  registerHoverLinkSource(id, options) { hoverSource = { id, ...options }; }
 }
 class BasesView {
   constructor({ mappings, entries, groups, options = {} }) {
@@ -49,7 +52,7 @@ class BasesView {
     };
     this.data = { data: entries, groupedData: groups ?? [] };
     this.app = {
-      workspace: { openLinkText: (...args) => opened.push(args) },
+      workspace: { openLinkText: (...args) => opened.push(args), trigger: (...args) => previews.push(args) },
       vault: {
         getFileByPath: path => path === 'People/portrait.jpg' ? { extension: 'jpg' } : null,
         getResourcePath: () => 'app://local/portrait.jpg',
@@ -72,6 +75,8 @@ runInNewContext(bundle, { module: mod, require: name => {
 new mod.exports.default().onload();
 assert.equal(registration.id, 'chrono-timeline');
 assert.equal(registration.name, 'Tempo');
+assert.equal(hoverSource.id, registration.id);
+assert.equal(hoverSource.defaultMod, true);
 assert.deepEqual(Object.keys(registration.options().find(option => option.key === 'mode').options), ['timeline', 'durations', 'overview']);
 
 const fixtures = JSON.parse(await readFile(new URL('records.json', import.meta.url), 'utf8'));
@@ -176,6 +181,19 @@ wide.querySelector('[aria-label="Fit all dated records"]').click();
 flush();
 const link = wide.querySelector('.chrono-caption');
 assert(link);
+const hoverEvent = new window.MouseEvent('mouseover', { bubbles: true, metaKey: true });
+link.dispatchEvent(hoverEvent);
+assert.equal(previews.length, 1);
+const [hoverType, hoverOptions] = previews[0];
+assert.equal(hoverType, 'hover-link');
+assert.equal(hoverOptions.event, hoverEvent);
+assert.equal(hoverOptions.source, registration.id);
+assert.equal(hoverOptions.linktext, link.dataset.chronoPath);
+assert.equal(hoverOptions.targetEl, link);
+assert.equal(hoverOptions.hoverParent, views[0]);
+assert.equal(opened.length, 0);
+link.querySelector('.chrono-title').dispatchEvent(new window.MouseEvent('mouseover', { bubbles: true, relatedTarget: link }));
+assert.equal(previews.length, 1);
 link.dispatchEvent(new window.MouseEvent('click', { bubbles: true, cancelable: true, metaKey: true }));
 assert.deepEqual(opened.at(-1), [link.dataset.chronoPath, '', 'tab']);
 const disclosure = wide.querySelector('.chrono-disclosure:last-child');
@@ -183,6 +201,29 @@ disclosure.open = true;
 disclosure.dispatchEvent(new window.Event('toggle'));
 assert.match(disclosure.textContent, /Unresolved dates/);
 assert.match(disclosure.textContent, /Mid-twentieth century/);
+
+const opening = narrow.querySelector('.chrono-range summary');
+views[1].config.set('openingStart', '1900');
+views[1].config.set('openingEnd', '2000');
+views[1].onDataUpdated();
+flush();
+assert.equal(opening.textContent, '1900–2000');
+assert.equal(narrow.querySelector('.chrono-range-menu .chrono-secondary').hidden, true);
+narrow.querySelector('[aria-label="Zoom in"]').click();
+flush();
+const zoomed = opening.textContent;
+assert.notEqual(zoomed, '1900–2000');
+views[1].onDataUpdated();
+flush();
+assert.equal(opening.textContent, zoomed);
+narrow.querySelector('[aria-label="Return to opening range"]').click();
+flush();
+assert.equal(opening.textContent, '1900–2000');
+views[1].config.set('openingEnd', '1800');
+views[1].onDataUpdated();
+flush();
+assert.equal(narrow.querySelector('.chrono-range-menu .chrono-secondary').hidden, false);
+assert.equal(narrow.querySelector('[aria-label="Return to opening range"]').hidden, true);
 
 assert.equal(views[2].config.get('mode'), 'durations');
 people.querySelector('.chrono-modes [aria-label="Overview"]').click();

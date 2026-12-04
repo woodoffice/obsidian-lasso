@@ -3,7 +3,7 @@
   "name": "Tempo for Bases",
   "version": "1.0.0",
   "minAppVersion": "1.10.3",
-  "description": "Explore timelines, lifespans, and the distribution of dated notes in Obsidian Bases.",
+  "description": "See your notes through time. Plot events, compare lifespans, and explore dated collections in Obsidian Bases.",
   "author": "WOOD OFFICE",
   "isDesktopOnly": true,
   "authorUrl": "https://woodoffice.co"

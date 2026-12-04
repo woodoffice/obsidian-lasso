@@ -1,9 +1,11 @@
 import {
   BasesView, BooleanValue, DateValue, Keymap, NullValue, NumberValue, Plugin, StringValue, parseLinktext,
-  type BasesAllOptions, type BasesEntry, type BasesPropertyId, type BasesPropertyOption, type QueryController, type Value,
+  type BasesAllOptions, type BasesEntry, type BasesPropertyId, type BasesPropertyOption,
+  type HoverParent, type HoverPopover, type QueryController, type Value,
 } from 'obsidian';
 import { markBounds, parseDate, resolveDating, type DateInput } from './dates.ts';
 import { MODES, modeOf, type DurationOrder } from './exploration.ts';
+import { parseDateRange } from './layout.ts';
 import { Timeline, type RecordItem } from './timeline.ts';
 
 const TYPE = 'chrono-timeline';
@@ -26,6 +28,7 @@ const properties = {
 
 export default class TempoPlugin extends Plugin {
   onload() {
+    this.registerHoverLinkSource(TYPE, { display: 'Tempo for Bases', defaultMod: true });
     this.registerBasesView(TYPE, {
       name: 'Tempo',
       icon: 'lucide-chart-no-axes-gantt',
@@ -45,6 +48,8 @@ export default class TempoPlugin extends Plugin {
           options: { off: 'Off', small: 'Small', large: 'Large' },
         },
         { type: 'text', key: 'initialYear', displayName: 'Initial year cursor' },
+        { type: 'text', key: 'openingStart', displayName: 'Opening range start' },
+        { type: 'text', key: 'openingEnd', displayName: 'Opening range end' },
         ...Object.entries(properties).map(([key, displayName]): BasesPropertyOption => ({
           type: 'property', key, displayName,
           ...(key === 'titleProperty' ? { default: 'file.name' } : {}),
@@ -54,8 +59,9 @@ export default class TempoPlugin extends Plugin {
   }
 }
 
-class TempoView extends BasesView {
+class TempoView extends BasesView implements HoverParent {
   readonly type = TYPE;
+  hoverPopover: HoverPopover | null = null;
   private timeline: Timeline;
 
   constructor(controller: QueryController, container: HTMLElement) {
@@ -63,6 +69,10 @@ class TempoView extends BasesView {
     this.timeline = new Timeline(container, (path, event) => {
       const target = Keymap.isModEvent(event) || (event.button === 1 ? 'tab' : false);
       void this.app.workspace.openLinkText(path, '', target);
+    }, (path, targetEl, event) => {
+      this.app.workspace.trigger('hover-link', {
+        event, targetEl, linktext: path, sourcePath: '', source: TYPE, hoverParent: this,
+      });
     });
   }
 
@@ -131,7 +141,9 @@ class TempoView extends BasesView {
     const order = this.config.get('durationOrder');
     const durationOrder: DurationOrder = order === 'start' || order === 'end' || order === 'longest' ? order : 'base';
     const thumbnail = this.config.get('thumbnails');
-    const initialYear = this.config.get('initialYear');
+    const openingStart = configuredDate(this.config.get('openingStart'));
+    const openingEnd = configuredDate(this.config.get('openingEnd'));
+    const openingRange = parseDateRange(openingStart, openingEnd);
     this.timeline.update(groups, {
       mode: modeOf(this.config.get('mode')),
       name: this.config.name,
@@ -140,11 +152,14 @@ class TempoView extends BasesView {
       dateMapped: Boolean(point || start || end),
       durationOrder,
       thumbnailSize: thumbnail === 'small' ? 23 : thumbnail === 'large' ? 39 : 0,
-      initialYear: typeof initialYear === 'string' || typeof initialYear === 'number' ? parseDate(initialYear) : undefined,
+      initialYear: parseDate(configuredDate(this.config.get('initialYear'))),
+      openingRange,
+      invalidOpeningRange: (openingStart !== undefined || openingEnd !== undefined) && !openingRange,
     });
   }
 
   onunload() {
+    this.hoverPopover?.unload();
     this.timeline.destroy();
   }
 
@@ -176,6 +191,11 @@ function readable(input: Value | null): string {
 
 function checked(input: Value | null): boolean {
   return input instanceof BooleanValue && input.isTruthy();
+}
+
+function configuredDate(value: unknown): string | number | undefined {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return value.trim() || undefined;
 }
 
 function hex(value: string) {

@@ -1,4 +1,4 @@
-import { dateAt, yearLabel, yearStart } from './dates.ts';
+import { dateAt, parseDate, yearLabel, yearStart, type DateInput } from './dates.ts';
 
 export interface Range {
   start: number;
@@ -10,6 +10,12 @@ const MIN_SPAN = 1 / 24;
 const MAX_SPAN = 80_000_000;
 const MAX_DAY = 80_000_000;
 const MONTH_LABEL = new Intl.DateTimeFormat('en-GB', { month: 'short', timeZone: 'UTC' });
+
+export function parseDateRange(first: DateInput, last: DateInput): Range | undefined {
+  const start = parseDate(first);
+  const end = parseDate(last);
+  if (start && end && start.day < end.day) return { start: start.day, end: end.day };
+}
 
 export function fitRange(bounds: Range): Range {
   const centre = (bounds.start + bounds.end) / 2;

@@ -15,7 +15,7 @@ const write = (path, data) => writeFile(new URL(path, vault), data, { flag: 'wx'
 });
 
 await write('.obsidian/app.json', '{"livePreview":true,"defaultViewMode":"source"}\n');
-await write('.obsidian/core-plugins.json', JSON.stringify(['file-explorer', 'global-search', 'switcher', 'command-palette', 'bases']));
+await write('.obsidian/core-plugins.json', JSON.stringify(['file-explorer', 'global-search', 'switcher', 'command-palette', 'bases', 'page-preview']));
 await write('.obsidian/community-plugins.json', '["chrono-timeline"]\n');
 await write('Tempo.base', await readFile(new URL('examples/Fixture.base', root)));
 await write('Start Here.md', await readFile(new URL('Start-Here.md', import.meta.url)));

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { parseDate, yearStart, type Mark } from '../src/dates.ts';
 import { approximateAge, histogram, knownDuring, orderDurations, placeLabels } from '../src/exploration.ts';
-import { fitRange, makeTicks, moveRange, timeScale, zoomRange } from '../src/layout.ts';
+import { fitRange, makeTicks, moveRange, parseDateRange, timeScale, zoomRange } from '../src/layout.ts';
 
 function point(input: number | string): Mark {
   return { kind: 'point', date: parseDate(input)! };
@@ -32,6 +32,14 @@ void test('zoom preserves the coordinate below the pointer and pan preserves spa
 void test('ticks use historical labels with no year zero', () => {
   const ticks = makeTicks({ start: parseDate(-2)!.day, end: parseDate(2)!.day }, 850);
   assert.deepEqual(ticks.map(tick => tick.label), ['2 BCE', '1 BCE', '1', '2']);
+});
+
+void test('opening ranges require two valid dates in chronological order', () => {
+  assert.deepEqual(parseDateRange('1 BCE', '0001-01-01'), { start: yearStart(0), end: yearStart(1) });
+  assert.equal(parseDateRange(undefined, 1950), undefined);
+  assert.equal(parseDateRange(1950, 1950), undefined);
+  assert.equal(parseDateRange(1950, '1900-02-29'), undefined);
+  assert.equal(parseDateRange(1950, 1940), undefined);
 });
 
 void test('point labels avoid collision and retain the original date anchor at the edges', () => {
