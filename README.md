@@ -1,48 +1,51 @@
-# Tempo for Bases
+# Lasso
+Get a hold of time.
 
-Everything in its time.
+Lasso adds a timeline to Obsidian Bases. Put events, lifetimes and periods on one line. See what came first, what overlapped, and what was going on around it.
 
-Tempo brings the dates in your notes onto a timeline. See who lived at the same time, where events overlapped, and which years your collection covers.
+![Elwood arranges the records from the red folder on a timeline.](images/lasso-cover.png)
+
+## The name
+From the Italian *Lasso di tempo:* a span of time. 
 
 By WOOD OFFICE.
 
-![Elwood arranges the records from the red folder on a timeline. Cover illustration for Tempo.](images/tempo-cover.png)
+## Quick start
+1. Turn on the **Bases** core plugin and **Lasso**.
+2. Open a Base. Set the layout to **Lasso**.
+3. In view settings, pick your date property. For spans, pick a start and an end.
 
-## Use
+That's it. Your notes are on a timeline.
 
-1. Enable the Bases core plugin and **Tempo for Bases**. Open a Base and choose **Tempo** as the view layout.
-2. In the view settings, map a point date or the start and end properties you already use.
-3. Choose **Timeline**, **Lifespans & durations**, or **Overview**. Use the Base’s usual filters, grouping, and formulas.
-4. Click a date or label to open its note. With Obsidian’s **Page preview** enabled, hold **⌘** on Mac or **Ctrl** on Windows and Linux while hovering over a record to peek at the note.
+## Three views
+- **Timeline**—events and durations on a true-to-scale axis.
+- **Lifespans & durations**—see who and what overlapped. Map a birth date to show ages. Tick a checkbox to mark a record as background context.
+- **Overview**—see where your dates cluster. Click a bar to jump to that period.
 
-Drag or use a horizontal trackpad gesture to pan. Pinch or use **+** and **−** to zoom. **Fit** shows all dated records. **Go** centres on a date.
+Filters, grouping, and formulas work as usual in Bases.
 
-Set **Opening range start** and **Opening range end** in the view settings to open on the same period each time. The time range menu lets you return to it after exploring. Embed a saved view in a note with `![[Your Base.base#Your view name]]`.
+## Move around
+- **Pan:** drag, or swipe sideways on a trackpad.
+- **Zoom:** pinch, or use **+** and **−**.
+- **Fit:** show every dated record.
+- **Go:** jump to a date.
+- **Open a note:** click its date or label.
+- **Peek:** hold **⌘** (Mac) or **Ctrl** (Windows, Linux) and hover. Needs **Page preview** on.
 
-## Three ways to look at time
+## Dates
+- Years, ISO dates, and ISO datetimes all work.
+- Use negative years for BCE.
+- Map a display label to keep text like *c. 1450*.
+- One known end shows just that end.
+- Mark a record as ongoing to stretch it to today.
+- Bad dates land under **Date issues**.
 
-- **Timeline** plots events and durations on a proportional axis.
-- **Lifespans & durations** lets you move through years and see what overlapped. Map a birth date or year to show approximate ages. A checkbox or Boolean formula can mark periods and events as historical context.
-- **Overview** shows when the dated records in your Base are concentrated. Select a bin to open that period on the timeline.
+## Keep your place
+Set **Opening range start** and **end** so the view opens on the same period every time. The time range menu takes you back after you wander. Embed a saved view anywhere:
 
-Dates can be years, ISO dates, or ISO datetimes. Use negative numeric years for BCE. Map a display date label to keep qualifiers such as *c. 1450* visible. Records with unusable dates appear under **Date issues**. A span with one known endpoint shows that endpoint. Mark a record explicitly as ongoing to extend its span to the present.
+`![[Your Base.base#Your view name]]`
 
-## Examples
+## Example
+Open **The red folder chronology** in the example Base. Elwood checks the dates of the letters against the clerk's years at the station. [Example Base](examples/Atlas.base)
 
-In **Tempo Review**, open **The red folder chronology**. Elwood compares the dates of the letters with the clerk’s years at the station. Open **Three ways to look at time** for the type history, lifespan, and density examples. [Example Base for Atlas](examples/Atlas.base).
-
-## Installation and development
-
-For manual installation, place `main.js`, `manifest.json`, and `styles.css` in `.obsidian/plugins/chrono-timeline/` and enable **Tempo for Bases**. This is the same install folder used by the Chrono preview.
-
-To build and open a disposable review vault from source, run `npm ci`, `npm run verify`, then `npm run fixture`. [Verification and compatibility](docs/ARCHITECTURE.md).
-
-## Support
-
-When reporting a problem, include your Obsidian version, the view mode and an example date. [GitHub issue tracker](https://github.com/woodoffice/obsidian-tempo-for-bases/issues).
-
-## Privacy and licence
-
-Tempo requires Obsidian 1.10.3 or later on desktop. It sends no telemetry, makes no network requests and leaves your Markdown and Base files untouched as you browse. Optional thumbnails use local vault attachments.
-
-The plugin is [MIT-licensed](LICENSE). The Elwood illustrations are WOOD OFFICE artwork.
+---
