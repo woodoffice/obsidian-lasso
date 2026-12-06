@@ -1,6 +1,6 @@
 {
-  "id": "chrono-timeline",
-  "name": "Tempo for Bases",
+  "id": "lasso",
+  "name": "Lasso",
   "version": "1.0.0",
   "minAppVersion": "1.10.3",
   "description": "See your notes through time. Plot events, compare lifespans, and explore dated collections in Obsidian Bases.",
