@@ -1,7 +1,7 @@
 # Lasso
 Get a hold of time.
 
-Lasso adds a timeline to Obsidian Bases. Put events, lifetimes and periods on one line. See what came first, what overlapped, and what was going on around it.
+Lasso adds a timeline to Bases. Put events, lifetimes and periods on one line. See what came first, what overlapped, and what was going on around it.
 
 ![Elwood arranges the records from the red folder on a timeline.](images/lasso.png)
 
