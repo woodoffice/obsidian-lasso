@@ -1,6 +1,6 @@
 # Architecture and verification
 
-Tempo registers a native layout through `Plugin.registerBasesView`. Obsidian supplies evaluated and filtered records, including groups and formulas, through `BasesView.onDataUpdated`. Native view options, including the opening range, persist in the Base. The mode buttons, fit, zoom, drill-down, context visibility, and year cursor use per-instance state. This keeps exploration local to the view, including a view embedded in Markdown. [Obsidian Bases guide](https://docs.obsidian.md/plugins/guides/bases-view)
+Lasso registers a native layout through `Plugin.registerBasesView`. Obsidian supplies evaluated and filtered records, including groups and formulas, through `BasesView.onDataUpdated`. Native view options, including the opening range, persist in the Base. The mode buttons, fit, zoom, drill-down, context visibility, and year cursor use per-instance state. This keeps exploration local to the view, including a view embedded in Markdown. [Obsidian Bases guide](https://docs.obsidian.md/plugins/guides/bases-view)
 
 `src/main.ts` adapts Bases values, resolves local attachments when a row is mounted, and opens source notes through the workspace. The registered Page preview source delegates note previews to Obsidian. `src/dates.ts` parses historical years and ISO dates. `src/layout.ts` computes the time scale and grid. `src/exploration.ts` handles label placement, density bins and lifespan comparisons. `src/timeline.ts` reconciles visible controls and record links, plus per-instance interactions.
 

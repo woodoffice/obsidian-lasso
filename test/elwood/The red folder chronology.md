@@ -1,6 +1,6 @@
 The folder had a history. Elwood put the clerk’s years at the station beside the dates on the letters and the unused ticket.
 
-![[Tempo-Red-Folder.base#The red folder chronology]]
+![[Lasso-Red-Folder.base#The red folder chronology]]
 
 The correspondence ran up to the last year recorded for the clerk. The ticket gives another date in 1956. Elwood found the folder in 1964.
 

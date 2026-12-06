@@ -8,6 +8,7 @@ import { MODES, modeOf, type DurationOrder } from './exploration.ts';
 import { parseDateRange } from './layout.ts';
 import { Timeline, type RecordItem } from './timeline.ts';
 
+// Saved Bases views and Page preview settings use this identifier.
 const TYPE = 'chrono-timeline';
 const properties = {
   titleProperty: 'Title',
@@ -26,13 +27,13 @@ const properties = {
   descriptionProperty: 'Description',
 } as const;
 
-export default class TempoPlugin extends Plugin {
+export default class LassoPlugin extends Plugin {
   onload() {
-    this.registerHoverLinkSource(TYPE, { display: 'Tempo for Bases', defaultMod: true });
+    this.registerHoverLinkSource(TYPE, { display: 'Lasso', defaultMod: true });
     this.registerBasesView(TYPE, {
-      name: 'Tempo',
+      name: 'Lasso',
       icon: 'lucide-chart-no-axes-gantt',
-      factory: (controller, container) => new TempoView(controller, container),
+      factory: (controller, container) => new LassoView(controller, container),
       options: (): BasesAllOptions[] => [
         { type: 'dropdown', key: 'mode', displayName: 'Mode', default: 'timeline', options: MODES },
         {
@@ -59,7 +60,7 @@ export default class TempoPlugin extends Plugin {
   }
 }
 
-class TempoView extends BasesView implements HoverParent {
+class LassoView extends BasesView implements HoverParent {
   readonly type = TYPE;
   hoverPopover: HoverPopover | null = null;
   private timeline: Timeline;

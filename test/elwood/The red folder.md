@@ -4,4 +4,4 @@ The ticket gave the 15th. The station ledger carried a stamp from the 16th. Elwo
 
 Select either date to read what the paper records. **Date issues** holds the date Elwood is still looking for.
 
-This is a fictional example for trying Tempo.
+This is a fictional example for trying Lasso.

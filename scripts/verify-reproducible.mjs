@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
 const root = new URL('../', import.meta.url);
-const scratch = await mkdtemp(join(tmpdir(), 'tempo-reproducible-'));
+const scratch = await mkdtemp(join(tmpdir(), 'lasso-reproducible-'));
 try {
   for (const name of ['package.json', 'package-lock.json', 'tsconfig.json', 'esbuild.config.mjs', 'src', 'test']) {
     await cp(new URL(name, root), join(scratch, name), { recursive: true });

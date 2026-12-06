@@ -10,7 +10,7 @@ export default tseslint.config(
   {
     files: ['src/**/*.ts', 'test/**/*.ts'],
     languageOptions: { parserOptions: { projectService: true } },
-    rules: { 'obsidianmd/ui/sentence-case': ['warn', { brands: ['Tempo', 'Obsidian', 'BCE'] }] },
+    rules: { 'obsidianmd/ui/sentence-case': ['warn', { brands: ['Lasso', 'Obsidian', 'BCE'] }] },
   },
   { files: ['test/**/*.ts'], rules: { 'obsidianmd/no-nodejs-modules': 'off' } },
 );

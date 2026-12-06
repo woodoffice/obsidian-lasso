@@ -9,8 +9,8 @@ const read = name => readFile(path(name), 'utf8');
 const readJSON = async name => JSON.parse(await read(name));
 const [manifest, pkg, lock, versions] = await Promise.all(['manifest.json', 'package.json', 'package-lock.json', 'versions.json'].map(readJSON));
 
-assert.equal(manifest.id, 'chrono-timeline');
-assert.equal(manifest.name, 'Tempo for Bases');
+assert.equal(manifest.id, 'lasso');
+assert.equal(manifest.name, 'Lasso');
 assert.equal(manifest.author, 'WOOD OFFICE');
 assert.equal(manifest.isDesktopOnly, true);
 assert.match(manifest.version, /^\d+\.\d+\.\d+$/);
@@ -35,9 +35,9 @@ const syntax = spawnSync(process.execPath, ['--check', fileURLToPath(path('main.
 assert.equal(syntax.status, 0, syntax.stderr);
 assert.match(await read('LICENSE'), /MIT License/);
 const readme = await read('README.md');
-assert.match(readme, /^# Tempo for Bases\n/);
-assert.match(readme, /\(images\/tempo-cover\.png\)/);
-assert.deepEqual((await readFile(path('images/tempo-cover.png'))).subarray(0, 8), Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
+assert.match(readme, /^# Lasso\n/);
+assert.match(readme, /\(images\/lasso\.png\)/);
+assert.deepEqual((await readFile(path('images/lasso.png'))).subarray(0, 8), Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
 for (const name of ['main.js', 'manifest.json', 'styles.css']) {
   const bytes = await readFile(path(name));
   assert(bytes.length > 0);

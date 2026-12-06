@@ -20,7 +20,7 @@ var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: tru
 // src/main.ts
 var main_exports = {};
 __export(main_exports, {
-  default: () => TempoPlugin
+  default: () => LassoPlugin
 });
 module.exports = __toCommonJS(main_exports);
 var import_obsidian = require("obsidian");
@@ -305,7 +305,7 @@ var Timeline = class {
     this.window = parent.ownerDocument.defaultView;
     this.events = new this.window.AbortController();
     this.root = this.element(parent, "section", "chrono");
-    this.root.setAttribute("aria-label", "Tempo");
+    this.root.setAttribute("aria-label", "Lasso");
     const header = this.element(this.root, "header", "chrono-header");
     const heading = this.element(header, "div", "chrono-heading");
     this.viewName = this.element(heading, "span", "chrono-name");
@@ -1128,13 +1128,13 @@ var properties = {
   imageProperty: "Image (vault attachment)",
   descriptionProperty: "Description"
 };
-var TempoPlugin = class extends import_obsidian.Plugin {
+var LassoPlugin = class extends import_obsidian.Plugin {
   onload() {
-    this.registerHoverLinkSource(TYPE, { display: "Tempo for Bases", defaultMod: true });
+    this.registerHoverLinkSource(TYPE, { display: "Lasso", defaultMod: true });
     this.registerBasesView(TYPE, {
-      name: "Tempo",
+      name: "Lasso",
       icon: "lucide-chart-no-axes-gantt",
-      factory: (controller, container) => new TempoView(controller, container),
+      factory: (controller, container) => new LassoView(controller, container),
       options: () => [
         { type: "dropdown", key: "mode", displayName: "Mode", default: "timeline", options: MODES },
         {
@@ -1171,7 +1171,7 @@ var TempoPlugin = class extends import_obsidian.Plugin {
     });
   }
 };
-var TempoView = class extends import_obsidian.BasesView {
+var LassoView = class extends import_obsidian.BasesView {
   type = TYPE;
   hoverPopover = null;
   timeline;

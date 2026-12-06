@@ -1,4 +1,4 @@
-# Tempo contributor notes
+# Lasso contributor notes
 
 - Use the public Obsidian Bases and workspace APIs. Keep date and layout logic independent of Obsidian. Resolve note identity through the Base result or workspace.
 - Keep timelines read-only and local. Use the disposable fixture for testing. Use Atlas as a read-only reference unless a specific Atlas edit is requested.

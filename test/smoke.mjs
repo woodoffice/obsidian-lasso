@@ -45,7 +45,7 @@ class Plugin {
 class BasesView {
   constructor({ mappings, entries, groups, options = {} }) {
     this.config = {
-      name: 'Tempo example',
+      name: 'Lasso example',
       getAsPropertyId: name => mappings[name] ?? null,
       get: key => options[key],
       set: (key, value) => (options[key] = value),
@@ -74,7 +74,7 @@ runInNewContext(bundle, { module: mod, require: name => {
 } });
 new mod.exports.default().onload();
 assert.equal(registration.id, 'chrono-timeline');
-assert.equal(registration.name, 'Tempo');
+assert.equal(registration.name, 'Lasso');
 assert.equal(hoverSource.id, registration.id);
 assert.equal(hoverSource.defaultMod, true);
 assert.deepEqual(Object.keys(registration.options().find(option => option.key === 'mode').options), ['timeline', 'durations', 'overview']);

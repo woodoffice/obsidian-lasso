@@ -3,10 +3,10 @@ Get a hold of time.
 
 Lasso adds a timeline to Obsidian Bases. Put events, lifetimes and periods on one line. See what came first, what overlapped, and what was going on around it.
 
-![Elwood arranges the records from the red folder on a timeline.](images/lasso-cover.png)
+![Elwood arranges the records from the red folder on a timeline.](images/lasso.png)
 
 ## The name
-From the Italian *Lasso di tempo:* a span of time. 
+From the Italian *Lasso di tempo:* a span of time.
 
 By WOOD OFFICE.
 
@@ -16,6 +16,10 @@ By WOOD OFFICE.
 3. In view settings, pick your date property. For spans, pick a start and an end.
 
 That's it. Your notes are on a timeline.
+
+Lasso requires Obsidian 1.10.3 or later on desktop. For manual installation, place `main.js`, `manifest.json`, and `styles.css` from the [GitHub release](https://github.com/woodoffice/obsidian-lasso/releases) in `.obsidian/plugins/lasso/`, then enable **Lasso** in Community plugins.
+
+If you installed the Tempo preview, disable it before enabling Lasso. Your saved Base views and embeds carry over.
 
 ## Three views
 - **Timeline**—events and durations on a true-to-scale axis.
@@ -49,3 +53,5 @@ Set **Opening range start** and **end** so the view opens on the same period eve
 Open **The red folder chronology** in the example Base. Elwood checks the dates of the letters against the clerk's years at the station. [Example Base](examples/Atlas.base)
 
 ---
+
+MIT · WOOD OFFICE. See [LICENSE](LICENSE).

@@ -140,7 +140,7 @@ export class Timeline {
     this.window = parent.ownerDocument.defaultView!;
     this.events = new this.window.AbortController();
     this.root = this.element(parent, 'section', 'chrono');
-    this.root.setAttribute('aria-label', 'Tempo');
+    this.root.setAttribute('aria-label', 'Lasso');
 
     const header = this.element(this.root, 'header', 'chrono-header');
     const heading = this.element(header, 'div', 'chrono-heading');
