@@ -3,7 +3,7 @@
   "name": "Lasso",
   "version": "1.0.0",
   "minAppVersion": "1.10.3",
-  "description": "See your notes through time. Plot events, compare lifespans, and explore dated collections in Obsidian Bases.",
+  "description": "See your notes through time. Create interactive timelines of events, lifetimes and periods using Obsidian Bases.",
   "author": "WOOD OFFICE",
   "isDesktopOnly": true,
   "authorUrl": "https://woodoffice.co"
