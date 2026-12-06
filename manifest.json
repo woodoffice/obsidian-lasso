@@ -1,9 +1,9 @@
 {
   "id": "lasso",
   "name": "Lasso",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "minAppVersion": "1.10.3",
-  "description": "See your notes through time. Create interactive timelines of events, lifetimes and periods using Obsidian Bases.",
+  "description": "See your notes through time. Create interactive timelines of events, lifetimes and periods using Bases.",
   "author": "WOOD OFFICE",
   "isDesktopOnly": true,
   "authorUrl": "https://woodoffice.co"

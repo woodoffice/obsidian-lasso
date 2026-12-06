@@ -1,4 +1,4 @@
-# Lasso 1.0.0
+# Lasso release
 
 Lasso adds a timeline to Obsidian Bases for events, lifetimes and periods. The LASSO cover follows Elwood’s fictional red-folder story by WOOD OFFICE. The plugin source is MIT licensed.
 

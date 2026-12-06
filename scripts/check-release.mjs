@@ -22,6 +22,7 @@ assert.equal(lock.packages[''].version, manifest.version);
 assert.equal(versions[manifest.version], manifest.minAppVersion);
 assert.match(manifest.minAppVersion, /^\d+\.\d+\.\d+$/);
 assert.match(manifest.description, /^[\x20-\x7e]{1,249}\.$/);
+assert.doesNotMatch(manifest.description, /\bObsidian\b/i);
 if (process.env.RELEASE_VERSION) assert.equal(process.env.RELEASE_VERSION, manifest.version);
 
 const css = await read('styles.css');
